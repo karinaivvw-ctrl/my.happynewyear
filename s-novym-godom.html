@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Маме и папе</title>
+<meta name="claude:search" content="Новогодняя открытка родителям на русском языке. Поздравление на светлом листе среди зимней ночи, с ёлочной гирляндой и падающим снегом.">
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#10264a;--paper:#f7f9fc;--ink:#1c2740;--berry:#a3213c;--gold:#f2c14e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font:18px/1.75 Literata,Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+header{text-align:center;color:#fff;padding:48px 20px 28px}
+h1{font:400 clamp(44px,11vw,82px)/1.15 'Marck Script',cursive;margin:0}
+header p{margin:12px 0 0;color:var(--gold)}
+.lights{display:flex;justify-content:space-between;max-width:640px;margin:0 auto 28px;border-top:1px solid #8aa0c8}
+.lights i{width:12px;height:17px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px 3px var(--gold);animation:glow 2.4s infinite alternate}
+.lights i:nth-child(3n){background:#ff6b7d;box-shadow:0 0 14px 3px #ff6b7d;animation-delay:.8s}
+.lights i:nth-child(3n+1){background:#7fd4ff;box-shadow:0 0 14px 3px #7fd4ff;animation-delay:1.6s}
+@keyframes glow{to{opacity:.45}}
+main{max-width:640px;margin:0 auto 56px;background:var(--paper);padding:clamp(24px,7vw,56px);border-radius:4px;outline:1px solid var(--gold);outline-offset:8px;width:calc(100% - 40px)}
+.big{font:400 30px/1.35 'Marck Script',cursive;color:var(--berry)}
+main p:last-child{text-align:center;margin-bottom:0;font-size:36px}
+@media(prefers-reduced-motion:reduce){.lights i{animation:none}canvas{display:none}}
+@media print{canvas,.lights{display:none}body{background:#fff}header{color:var(--ink)}}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<header>
+<h1>Дорогие мама и папа</h1>
+<p>с Новым 2027 годом!</p>
+</header>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+<p class="big">Самые лучшие, самые родные, самые мои!</p>
+<p>Новый год принято встречать с желаниями и планами, а мне сначала хочется сказать вам спасибо. За всё, что вы для меня сделали, и за то, что часто делали это так тихо, что я замечала не сразу.</p>
+<p>Спасибо за тепло, с которым хочется возвращаться домой. За терпение, когда я упрямилась, спорила и была уверена, что всё знаю лучше. За то, что поддерживали меня, переживали, радовались моим победам и обнимали, когда что-то не получалось.</p>
+<p>Я многого добилась, и в каждой моей высоте есть ваша заслуга. Вы научили меня не сдаваться, верить в себя и идти дальше, даже когда страшно. Вы верили в меня и тогда, когда у меня самой это получалось с трудом. С такой опорой за спиной можно решиться на очень многое.</p>
+<p>Чем старше я становлюсь, тем лучше понимаю, сколько сил, времени и любви вы мне отдали. И как мне повезло, что мои родители именно вы.</p>
+<p>В новом году желаю вам крепкого здоровья, спокойных дней и поводов улыбаться с самого утра. Пусть сбудется то, о чём вы давно мечтали, но всё откладывали. Пусть у вас будет больше времени на себя, на отдых и друг на друга. А я постараюсь чаще быть рядом, звонить не только по делу и говорить, как сильно вас люблю.</p>
+<p>Вы самые лучшие родители на свете. Я горжусь, что я ваша дочь.</p>
+<p class="big">С Новым годом, мои дорогие! ❤️</p>
+</main>
+<script>
+const c=document.querySelector('canvas'),x=c.getContext('2d');
+const s=Array.from({length:90},()=>[Math.random(),Math.random(),1+Math.random()*2.5]);
+function draw(){
+if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}
+x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.75)';
+for(const f of s){f[1]=(f[1]+f[2]/2500)%1;x.beginPath();x.arc(f[0]*c.width+Math.sin(f[1]*12)*8,f[1]*c.height,f[2],0,7);x.fill()}
+requestAnimationFrame(draw)}
+draw();
+</script>
+</body>
+</html>
